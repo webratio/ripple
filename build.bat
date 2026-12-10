@@ -45,6 +45,9 @@ set Path=%Path%;.\node_modules\.bin
 call npm ci
 if errorlevel 1 exit /b 1
 
+call npx wr-license-checker
+if errorlevel 1 exit /b 1
+
 echo.
 echo * bower installing
 echo.
