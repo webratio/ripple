@@ -26,24 +26,10 @@ A browser based, platform agnostic mobile application development and testing to
 ## Build Requirements
 
 * Common
-  * `nodejs` (`v0.12.0` or higher)
-  * `npm` (`v2.5.1` or higher)
+  * Node.js 22 and npm 10 (see `engines` in `package.json`)
+  * Git, for installing the Bower dependencies
 
-* OSX / Linux
-    * `make`
-    * `python` (`v2.7.3` recommended, `v3.x.x` is __not__ supported)
-    * A C/C++ compiler toolchain, e.g. GCC
-
-* Windows
-  * windows-build-tools
-    * this will install both VC++ compiler and Python interpreter. Install them using the following 
-
-      `npm install --global --production windows-build-tools`
-
-    * further details can be found [here](https://github.com/nodejs/node-gyp#installation)
-
-  * [msysgit](http://msysgit.github.io/)
-    * Ripple uses [Bower](http://bower.io/) for js libraries managing. In order to use Bower on Windows, [msysgit](http://msysgit.github.io/) must be installed in a proper way - see Bower's [README.md](https://github.com/bower/bower#windows-users)
+Ripple uses [Bower](https://bower.io/) for its Jasmine dependency.
 
 ## Getting Started
 
@@ -53,17 +39,19 @@ To get started, you need to setup a few things, first- run (in the project root)
 
     ./configure
 
-This script will pull down the needed npm packages and initialize the submodules.
+This script installs the locked npm dependencies and the Bower dependencies.
+On Windows, run `npm ci` followed by `npm run setup` instead.
 
 ## Build Commands
 
-    jake
+    npm run build
 
 This will build ripple to the `pkg/` folder. In that folder there are various targets that can be used.
 
-    jake -T
+    npm test
 
-This will describe all the available commands for building and running the tests, etc.
+This runs the Node-based test suite. Use `npm run lint`, `npm run btest`, or
+`npx jake -T` for the other development commands.
 
 ## Running Inside Other Web Browsers
 

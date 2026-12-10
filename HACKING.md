@@ -153,19 +153,19 @@ This is the primary way of running tests. It uses an emulated DOM to support any
 
 Tests are run with Jake:
 
-    jake test
+    npm test
 
 The code that runs this (which can be seen through the Jakefile) resides in `build/test*`.
 
 ### In the browser.
 
-There is a browser runner that can be booted via `jake btest`.
+There is a browser runner that can be booted via `npm run btest`.
 
 Any code that is used to run it resides in `build/btest*`.
 
 ## Building
 
-You can build via `jake build`.
+You can build via `npm run build`.
 
 Any files used are located in `build/*`. To start, check out `build/build.js`.
 

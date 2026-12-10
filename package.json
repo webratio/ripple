@@ -30,6 +30,14 @@
     "ripple": "./bin/ripple"
   },
   "main": "./lib/index",
+  "scripts": {
+    "setup": "bower install",
+    "build": "jake build",
+    "test": "jake test",
+    "test:server": "node --test test/integration/server/*.cjs",
+    "lint": "jake lint",
+    "btest": "jake btest"
+  },
   "dependencies": {
     "accounting": "0.x.x",
     "colors": "0.6.0-1",
@@ -46,10 +54,10 @@
     "csslint": "^1.0.5",
     "cssmin": "0.3.1",
     "html-minifier": "0.4.5",
-    "jWorkflow": "0.x.x",
     "jake": "^8.0.15",
-    "jsdom": "3.1.0",
+    "jsdom": "11.12.0",
     "jshint": "^2.9.5",
+    "jWorkflow": "0.x.x",
     "q": "^1.4.1",
     "semver": "^4.3.1",
     "shelljs": "^0.4.0",
@@ -68,7 +76,10 @@
     "bin"
   ],
   "engines": {
-    "node": "^6.9.5",
-    "npm": "^5.0.0"
+    "node": "^22.0.0",
+    "npm": "^10.0.0"
+  },
+  "overrides": {
+    "graceful-fs": "4.2.11"
   }
 }

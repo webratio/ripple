@@ -18,14 +18,13 @@
  * under the License.
  *
  */
-var childProcess = require('child_process'),
+var fs = require('fs'),
     _c = require('./conf');
 
 module.exports = function (prev, baton) {
     baton.take();
 
-    var cmd = 'rm -rf ' + _c.DEPLOY + ' && ' +
-              'mkdir ' + _c.DEPLOY;
-
-    childProcess.exec(cmd, baton.pass);
+    fs.rmSync(_c.DEPLOY, {recursive: true, force: true});
+    fs.mkdirSync(_c.DEPLOY, {recursive: true});
+    baton.pass();
 };

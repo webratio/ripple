@@ -44,11 +44,11 @@ function _extraMocks() {
     global.moment = moment;
     global.accounting = accounting;
 
-    window.navigator.userAgent = "foo";
+    Object.defineProperty(window.navigator, "userAgent", {value: "foo", configurable: true});
     window.navigator.geolocation = {};
     window.navigator.javaEnabled = function () {};
 
-    global.location = window.location = {protocol: "http"};
+    global.location = window.location;
     global.NamedNodeMap = function () {
         return [];
     };
@@ -61,25 +61,33 @@ function _setupEnv(ready) {
         thirdparty = [
             _c.THIRDPARTY + "jquery.js",
             _c.THIRDPARTY + "jquery.ui.js"
-        ];
+        ],
+        dom = new jsdom.JSDOM(layout, {
+            url: "http://localhost/",
+            runScripts: "outside-only"
+        }),
+        window = dom.window;
 
-    jsdom.env(layout, thirdparty, function (error, window) {
-        global.window = window;
-        global.document = window.document;
-        global.jQuery = window.jQuery;
-
-        global.describeBrowser = function () {
-            return global.xdescribe.apply(global, Array.prototype.slice.call(arguments));
-        };
-
-        global.itBrowser = function () {
-            return global.xit.apply(global, Array.prototype.slice.call(arguments));
-        };
-
-        _extraMocks();
-
-        ready();
+    thirdparty.forEach(function (script) {
+        window.eval(fs.readFileSync(script, "utf-8"));
     });
+    global.window = window;
+    global.document = window.document;
+    global.jQuery = global.$ = window.jQuery;
+    global.localStorage = window.localStorage;
+    Object.defineProperty(global, "navigator", {value: window.navigator, configurable: true, writable: true});
+
+    global.describeBrowser = function () {
+        return global.xdescribe.apply(global, Array.prototype.slice.call(arguments));
+    };
+
+    global.itBrowser = function () {
+        return global.xit.apply(global, Array.prototype.slice.call(arguments));
+    };
+
+    _extraMocks();
+
+    ready();
 }
 
 var test = module.exports = function (customPaths, done, opts) {
