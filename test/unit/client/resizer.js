@@ -26,7 +26,10 @@ describe("resizer", function () {
         _emulatedHtml,
         _emulatedViewport,
         _emulatedDevice,
-        iPhone3 = ripple('devices/iPhone3'),
+        testDevice = {
+            screen: {width: 320, height: 480},
+            viewPort: {portrait: {width: 320, height: 480, paddingTop: 0, paddingLeft: 0}}
+        },
         devices = ripple('devices'),
         event = ripple('event'),
         db = ripple('db'),
@@ -35,7 +38,7 @@ describe("resizer", function () {
         resizer = ripple('resizer');
 
     beforeEach(function () {
-        spyOn(devices, "getCurrentDevice").andReturn(iPhone3);
+        spyOn(devices, "getCurrentDevice").andReturn(testDevice);
         spyOn(platform, "current").andReturn({name: "default"});
         spyOn(_console, "log");
         spyOn(db, "save");
@@ -103,21 +106,21 @@ describe("resizer", function () {
 
         var w, h;
 
-        resizer.resize(iPhone3);
+        resizer.resize(testDevice);
 
         w = _emulatedViewport.style.width;
         h = _emulatedViewport.style.height;
 
         expect(db.retrieve.callCount).toBe(1);
-        expect(iPhone3.viewPort.portrait.width).toBe(parseInt(w, 10));
-        expect(iPhone3.viewPort.portrait.height).toBe(parseInt(h, 10));
+        expect(testDevice.viewPort.portrait.width).toBe(parseInt(w, 10));
+        expect(testDevice.viewPort.portrait.height).toBe(parseInt(h, 10));
     });
 
     it("resize should trigger ScreenChangeDimensions", function () {
         spyOn(db, "retrieve").andReturn(null);
         spyOn(event, "trigger").andReturn(null);
 
-        resizer.resize(iPhone3);
+        resizer.resize(testDevice);
 
         expect(db.retrieve.callCount).toBe(1);
         expect(event.trigger.callCount).toBe(1);
@@ -175,6 +178,7 @@ describe("resizer", function () {
                 };
 
             beforeEach(function () {
+                spyOn(db, "retrieve").andReturn("portrait");
                 resizer.init(win, doc);
                 spyOn(resizer, "resize");
                 evt.initEvent = jasmine.createSpy("evt.initEvent");

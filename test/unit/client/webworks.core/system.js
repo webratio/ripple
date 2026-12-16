@@ -27,7 +27,7 @@ describe("webworks.core system", function () {
         utils = ripple('utils'),
         deviceSettings = ripple('deviceSettings'),
         notifications = ripple('notifications'),
-        Playbook = ripple('devices/Playbook'),
+        testDevice = {model: "100669958", osVersion: "BlackBerry PlayBook OS"},
         devices = ripple('devices'),
         platform = ripple('platform');
 
@@ -74,15 +74,15 @@ describe("webworks.core system", function () {
     describe("using server/system", function () {
         describe("softwareVersion", function () {
             it("returns the current device's os version", function () {
-                spyOn(devices, "getCurrentDevice").andReturn(Playbook);
-                expect(system.softwareVersion().data).toEqual(Playbook.osVersion);
+                spyOn(devices, "getCurrentDevice").andReturn(testDevice);
+                expect(system.softwareVersion().data).toEqual(testDevice.osVersion);
             });
         });
 
         describe("model", function () {
             it("returns the current device's model", function () {
-                spyOn(devices, "getCurrentDevice").andReturn(Playbook);
-                expect(system.model().data).toEqual(Playbook.model);
+                spyOn(devices, "getCurrentDevice").andReturn(testDevice);
+                expect(system.model().data).toEqual(testDevice.model);
             });
         });
 

@@ -28,6 +28,7 @@ describe("devices", function () {
         db = ripple('db');
 
     beforeEach(function () {
+        spyOn(db, "retrieve").andReturn(null);
         spyOn(db, "retrieveObject");
         spyOn(db, "saveObject");
         spyOn(bus, "send");
@@ -39,15 +40,26 @@ describe("devices", function () {
     });
 
     it("getDevice returns a copied device object", function () {
-        var device = devices.getDevice("iPhone4"),
+        var device = devices.getDevice("iPhone11"),
             originalDevice;
         device.name = "test device";
-        originalDevice = devices.getDevice("iPhone4");
+        originalDevice = devices.getDevice("iPhone11");
         expect(device.name).not.toBe(originalDevice.name);
     });
 
     it("getCurrentDevice should return an object", function () {
         expect(devices.getCurrentDevice()).toBeDefined();
+    });
+
+    it("lists the new profiles for Web and Cordova", function () {
+        expect(devices.getDevicesForPlatform("web").length).toBe(13);
+        expect(devices.getDevicesForPlatform("cordova").length).toBe(13);
+        expect(devices.getDevice("iPhone6")).toEqual(null);
+    });
+
+    it("falls back to the Galaxy S21 when the saved profile was removed", function () {
+        db.retrieve.andReturn("iPhone6");
+        expect(devices.getCurrentDevice().id).toBe("SamsungGalaxyS21");
     });
 
     it("getDevice should return null when a device is not found", function () {
