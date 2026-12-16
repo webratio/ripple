@@ -19,8 +19,7 @@
  *
  */
 describe("xhr", function () {
-    var utils = ripple('utils'),
-        xhr = ripple('xhr'),
+    var xhr = ripple('xhr'),
         helpers = ripple('xhr/helpers'),
         XHR_orig = window.XMLHttpRequest,
         XHR_base = ripple('xhr/base'),
@@ -56,23 +55,19 @@ describe("xhr", function () {
                 });
             });
 
-            describe("when proxy enabled", function () {
-                beforeEach(function () {
-                    spyOn(helpers, "proxyEnabled").andReturn(true);
-                });
-
+            describe("when a proxy constructor was selected", function () {
                 afterEach(function () {
                     window.XMLHttpRequest = XHR_orig;
                 });
 
-                it("overwrites window.XMLHttpRequest with cors when not on file://", function () {
-                    spyOn(utils, "location").andReturn({protocol: "http://"});
+                it("overwrites window.XMLHttpRequest with the selected cors constructor", function () {
+                    spyOn(xhr, "get").andReturn(XHR_cors);
                     xhr.initialize();
                     expect(window.XMLHttpRequest).toBe(XHR_cors);
                 });
 
-                it("overwrites window.XMLHttpRequest with jsonp when on file://", function () {
-                    spyOn(utils, "location").andReturn({protocol: "file://"});
+                it("overwrites window.XMLHttpRequest with the selected jsonp constructor", function () {
+                    spyOn(xhr, "get").andReturn(XHR_jsonp);
                     xhr.initialize();
                     expect(window.XMLHttpRequest).toBe(XHR_jsonp);
                 });

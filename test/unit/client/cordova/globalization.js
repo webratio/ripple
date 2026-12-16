@@ -35,7 +35,7 @@ describe("cordova globalization bridge", function () {
         success = jasmine.createSpy("success");
         fail = jasmine.createSpy("fail");
 
-        spyOn(moment, "lang").andReturn("cv");
+        spyOn(moment, "locale").andReturn("cv");
     });
 
     afterEach(function () {
@@ -50,7 +50,7 @@ describe("cordova globalization bridge", function () {
 
         it("gets the locale from momentjs", function () {
             glob.getLocaleName(success, fail);
-            expect(moment.lang).toHaveBeenCalledWith();
+            expect(moment.locale).toHaveBeenCalledWith();
         });
 
         it("doesn't call the fail callback", function () {
@@ -231,6 +231,9 @@ describe("cordova globalization bridge", function () {
                 LLLL: "LLLL LT",
                 LT: "LT"
             };
+            moment.localeData = function () {
+                return {longDateFormat: function (key) { return moment.longDateFormat[key]; }};
+            };
 
             args = [
                 { dateString: "A long long time ago...", options: { selector: "time" } }
@@ -358,7 +361,10 @@ describe("cordova globalization bridge", function () {
                 LL: "LL",
                 LLL: "LLL LT",
                 LLLL: "LLLL LT",
-                LT: "TIME"
+                LT: "HH:mm"
+            };
+            moment.localeData = function () {
+                return {longDateFormat: function (key) { return moment.longDateFormat[key]; }};
             };
 
             args = [
@@ -367,44 +373,44 @@ describe("cordova globalization bridge", function () {
         });
 
         describe("when the selector is time", function () {
-            it("returns TIME when length is short", function () {
+            it("returns HH:mm when length is short", function () {
                 args[0].options.formatLength = "short";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "TIME",
+                    pattern: "HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns TIME when length is medium", function () {
+            it("returns HH:mm when length is medium", function () {
                 args[0].options.formatLength = "medium";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "TIME",
+                    pattern: "HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns TIME when length is long", function () {
+            it("returns HH:mm when length is long", function () {
                 args[0].options.formatLength = "long";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "TIME",
+                    pattern: "HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns TIME when length is full", function () {
+            it("returns HH:mm when length is full", function () {
                 args[0].options.formatLength = "full";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "TIME",
+                    pattern: "HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
@@ -417,7 +423,7 @@ describe("cordova globalization bridge", function () {
                 args[0].options.selector = "date";
             });
 
-            it("returns TIME when length is short", function () {
+            it("returns L when length is short", function () {
                 args[0].options.formatLength = "short";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
@@ -428,7 +434,7 @@ describe("cordova globalization bridge", function () {
                 });
             });
 
-            it("returns TIME when length is medium", function () {
+            it("returns LL when length is medium", function () {
                 args[0].options.formatLength = "medium";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
@@ -439,7 +445,7 @@ describe("cordova globalization bridge", function () {
                 });
             });
 
-            it("returns TIME when length is long", function () {
+            it("returns LLL when length is long", function () {
                 args[0].options.formatLength = "long";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
@@ -450,7 +456,7 @@ describe("cordova globalization bridge", function () {
                 });
             });
 
-            it("returns TIME when length is full", function () {
+            it("returns LLLL when length is full", function () {
                 args[0].options.formatLength = "full";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
@@ -467,44 +473,44 @@ describe("cordova globalization bridge", function () {
                 args[0].options.selector = "date and time";
             });
 
-            it("returns L TIME when length is short", function () {
+            it("returns L HH:mm when length is short", function () {
                 args[0].options.formatLength = "short";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "L TIME",
+                    pattern: "L HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns LL TIME when length is medium", function () {
+            it("returns LL HH:mm when length is medium", function () {
                 args[0].options.formatLength = "medium";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "LL TIME",
+                    pattern: "LL HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns LLL TIME when length is long", function () {
+            it("returns LLL HH:mm when length is long", function () {
                 args[0].options.formatLength = "long";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "LLL TIME",
+                    pattern: "LLL HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
                 });
             });
 
-            it("returns LLLL TIME when length is full", function () {
+            it("returns LLLL HH:mm when length is full", function () {
                 args[0].options.formatLength = "full";
                 glob.getDatePattern(success, fail, args);
                 expect(success).toHaveBeenCalledWith({
-                    pattern: "LLLL TIME",
+                    pattern: "LLLL HH:mm",
                     timezone: "???",
                     utc_offset: 0,
                     dst_offset: 0
@@ -519,15 +525,15 @@ describe("cordova globalization bridge", function () {
             args = [{}];
 
             spyOn(global, "moment");
-            moment.months = ["An array of months in long format"];
-            moment.monthsShort = ["An array of months in short format"];
-            moment.weekdays = ["An array of weekdays in long format"];
-            moment.weekdaysShort = ["An array of weekdays in short format"];
+            moment.months = function () { return "month"; };
+            moment.monthsShort = function () { return "mon"; };
+            moment.weekdays = function () { return "weekday"; };
+            moment.weekdaysShort = function () { return "day"; };
         });
 
         it("returns moment.months when no args", function () {
             glob.getDateNames(success, null, args);
-            expect(success).toHaveBeenCalledWith({value: moment.months});
+            expect(success).toHaveBeenCalledWith({value: Array(12).fill("month")});
         });
 
         describe("the item is months", function () {
@@ -538,13 +544,13 @@ describe("cordova globalization bridge", function () {
             it("returns moment.months when type is wide", function () {
                 args[0].options.type = 'wide';
                 glob.getDateNames(success, null, args);
-                expect(success).toHaveBeenCalledWith({value: moment.months});
+                expect(success).toHaveBeenCalledWith({value: Array(12).fill("month")});
             });
 
             it("returns moment.monthsShort when type is narrow", function () {
                 args[0].options.type = 'narrow';
                 glob.getDateNames(success, null, args);
-                expect(success).toHaveBeenCalledWith({value: moment.monthsShort});
+                expect(success).toHaveBeenCalledWith({value: Array(12).fill("mon")});
             });
         });
 
@@ -556,13 +562,13 @@ describe("cordova globalization bridge", function () {
             it("returns moment.weekdays when type is wide", function () {
                 args[0].options.type = 'wide';
                 glob.getDateNames(success, null, args);
-                expect(success).toHaveBeenCalledWith({value: moment.weekdays});
+                expect(success).toHaveBeenCalledWith({value: Array(7).fill("weekday")});
             });
 
             it("returns moment.weekdaysShort when type is narrow", function () {
                 args[0].options.type = 'narrow';
                 glob.getDateNames(success, null, args);
-                expect(success).toHaveBeenCalledWith({value: moment.weekdaysShort});
+                expect(success).toHaveBeenCalledWith({value: Array(7).fill("day")});
             });
         });
     });
@@ -753,10 +759,14 @@ describe("cordova globalization bridge", function () {
 
 
     describe("getNumberPattern", function () {
+        beforeEach(function () {
+            moment.locale.andReturn("en");
+        });
+
         it("gives the formatting information", function () {
             glob.getNumberPattern(success, fail, [{}]);
             expect(success).toHaveBeenCalledWith({
-                pattern: "#,##0",
+                pattern: "#,##0.###",
                 symbol: ".",
                 fraction: 0,
                 rounding: accounting.settings.number.precision,
@@ -770,7 +780,7 @@ describe("cordova globalization bridge", function () {
         it("gives the formatting information", function () {
             glob.getNumberPattern(success, fail, [{type: 'decimal'}]);
             expect(success).toHaveBeenCalledWith({
-                pattern: "#,##0",
+                pattern: "#,##0.###",
                 symbol: ".",
                 fraction: 0,
                 rounding: accounting.settings.number.precision,

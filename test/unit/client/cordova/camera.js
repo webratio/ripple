@@ -25,7 +25,9 @@ describe("Cordova Camera bridge", function () {
         s,
         e,
         captureSpy,
-        _file = ['whimsicaluri', { fullPath: '' }];
+        originalRequestFileSystem,
+        originalImageCounter,
+        _file = ['whimsicaluri', { type: 'image/jpeg' }];
 
     describe("on takePicture", function () {
         beforeEach(function () {
@@ -41,6 +43,17 @@ describe("Cordova Camera bridge", function () {
             captureSpy = jasmine.createSpy("captured-image");
             event.once("captured-image", captureSpy);
             spyOn(camera, "show");
+            originalRequestFileSystem = window.webkitRequestFileSystem;
+            originalImageCounter = window.localStorage.getItem("tempImageCounter");
+        });
+
+        afterEach(function () {
+            window.webkitRequestFileSystem = originalRequestFileSystem;
+            if (originalImageCounter === null) {
+                window.localStorage.removeItem("tempImageCounter");
+            } else {
+                window.localStorage.setItem("tempImageCounter", originalImageCounter);
+            }
         });
 
         xit("can be called with no args", function () {
@@ -52,17 +65,31 @@ describe("Cordova Camera bridge", function () {
             expect(captureSpy).toHaveBeenCalled();
         });
 
-        it("can be called without specifying an error callback", function () {
-            _camera.takePicture(s);
+        it("returns a file path for the plugin's default FILE_URI destination", function () {
+            var writer = {
+                write: jasmine.createSpy("write").andCallFake(function () {
+                    writer.onwriteend();
+                })
+            };
+            window.localStorage.removeItem("tempImageCounter");
+            window.webkitRequestFileSystem = jasmine.createSpy("webkitRequestFileSystem").andCallFake(function (type, size, callback) {
+                callback({root: {getFile: function (path, options, onFile) {
+                    expect(path).toEqual("image1.jpeg");
+                    expect(options).toEqual({create: true});
+                    onFile({createWriter: function (onWriter) { onWriter(writer); }});
+                }}});
+            });
+            _camera.takePicture(s, null, [50, 1, 1, -1, -1, 0, 0, false, false, false, null, 0]);
             expect(camera.show).toHaveBeenCalled();
             event.trigger("captured-image", _file, true);
             expect(captureSpy).toHaveBeenCalled();
-            expect(s).toHaveBeenCalled();
-            expect(s.mostRecentCall.args[0]).toEqual(_file[0]);
+            expect(writer.write).toHaveBeenCalledWith(_file[1]);
+            expect(s).toHaveBeenCalledWith("image1.jpeg");
+            expect(window.localStorage.getItem("tempImageCounter")).toEqual("1");
         });
 
-        it("can be called without specifying args, which are unused in code", function () {
-            _camera.takePicture(s, e);
+        it("returns the captured URL when DATA_URL is requested", function () {
+            _camera.takePicture(s, e, [50, 0, 1, -1, -1, 0, 0, false, false, false, null, 0]);
             expect(camera.show).toHaveBeenCalled();
             event.trigger("captured-image", _file, true);
             expect(captureSpy).toHaveBeenCalled();

@@ -31,7 +31,7 @@ describe("Cordova 2.0.0 Notification Bridge", function () {
         beforeEach(function () {
             s = jasmine.createSpy("success");
             e = jasmine.createSpy("error");
-            spyOn(notifications, "openNotification");
+            spyOn(notifications, "confirmNotification");
         });
 
         it("throws an exception if called with no args", function () {
@@ -40,15 +40,15 @@ describe("Cordova 2.0.0 Notification Bridge", function () {
 
         it("can be called without specifying an error callback", function () {
             notification.alert(s, null, ["Test notification"]);
-            expect(notifications.openNotification).toHaveBeenCalled();
-            expect(notifications.openNotification.mostRecentCall.args[1]).toEqual("Test notification");
+            expect(notifications.confirmNotification.mostRecentCall.args[0]).toEqual("Test notification");
+            notifications.confirmNotification.mostRecentCall.args[1]();
             expect(s).toHaveBeenCalledWith();
         });
 
         it("can be called specifying success and error callback", function () {
             notification.alert(s, e, ["Test notification"]);
-            expect(notifications.openNotification).toHaveBeenCalled();
-            expect(notifications.openNotification.mostRecentCall.args[1]).toEqual("Test notification");
+            expect(notifications.confirmNotification.mostRecentCall.args[0]).toEqual("Test notification");
+            notifications.confirmNotification.mostRecentCall.args[1]();
             expect(s).toHaveBeenCalledWith();
             expect(e).not.toHaveBeenCalled();
         });

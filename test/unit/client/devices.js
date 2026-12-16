@@ -39,10 +39,10 @@ describe("devices", function () {
     });
 
     it("getDevice returns a copied device object", function () {
-        var device = devices.getDevice("iPhone3"),
+        var device = devices.getDevice("iPhone4"),
             originalDevice;
         device.name = "test device";
-        originalDevice = devices.getDevice("iPhone3");
+        originalDevice = devices.getDevice("iPhone4");
         expect(device.name).not.toBe(originalDevice.name);
     });
 

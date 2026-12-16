@@ -20,10 +20,13 @@
  */
 
 describe("Cordova splashscreen bridge", function () {
-    var splash = ripple('platform/cordova/3.0.0/bridge/splashscreen'),
+    var splash,
         ui = ripple('ui');
 
     beforeEach(function () {
+        spyOn(ripple('emulatorBridge'), "window").andReturn(window);
+        spyOn(ripple('widgetConfig'), "getPreference").andReturn(false);
+        splash = ripple('platform/cordova/3.0.0/bridge/splashscreen');
         spyOn(ui, "showOverlay");
         spyOn(ui, "hideOverlay");
     });

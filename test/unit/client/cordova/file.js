@@ -19,7 +19,7 @@
  *
 */
 describe("Cordova file bridge", function () {
-    var file = ripple('platform/cordova/2.0.0/bridge/file'),
+    var file,
         s,
         e,
         webkitRequestFileSystemSpy,
@@ -119,6 +119,8 @@ describe("Cordova file bridge", function () {
     window.PERSISTENT = 1;
 
     beforeEach(function () {
+        spyOn(ripple('emulatorBridge'), "window").andReturn(window);
+        file = ripple('platform/cordova/2.0.0/bridge/file');
         global.FileError = {
             QUOTA_EXCEEDED_ERR: 10
         };
@@ -774,7 +776,7 @@ describe("Cordova file bridge", function () {
 
         it("seek throws if called with 32", function () {
             position = 32;
-            file.write(s, e, [_fileEntry, text, position]);
+            file.write(s, e, [_fileEntry.fullpath, text, position]);
             waits(1);
             runs(function () {
                 //if seek fails, we write anyway according to the code.  This is interesting behaviour in that both success and fail are

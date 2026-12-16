@@ -103,15 +103,16 @@ describe("phonegap_accelerometer", function () {
     it("watchAcceleration calls the callback on the given interval", function () {
         var success = jasmine.createSpy("success"),
             failure = jasmine.createSpy("failure"),
-            options = {frequency: 10},
-            watchId = accel.watchAcceleration(success, failure, options);
+            options = {frequency: 10}, watchId;
 
-        waits(39);
-
-        runs(function () {
-            clearInterval(watchId);
-            expect(success.callCount).toEqual(3);
-            expect(failure).not.toHaveBeenCalled();
-        });
+        spyOn(global, "setInterval").andReturn(42);
+        spyOn(global, "clearInterval");
+        spyOn(accel, "getCurrentAcceleration");
+        watchId = accel.watchAcceleration(success, failure, options);
+        expect(setInterval.mostRecentCall.args[1]).toEqual(10);
+        setInterval.mostRecentCall.args[0]();
+        expect(accel.getCurrentAcceleration).toHaveBeenCalledWith(success, failure);
+        accel.clearWatch(watchId);
+        expect(clearInterval).toHaveBeenCalledWith(42);
     });
 });

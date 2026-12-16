@@ -31,6 +31,8 @@ describe("Cordova Network Bridge", function () {
         beforeEach(function () {
             connectionChangedSpy = jasmine.createSpy("ConnectionChanged");
             event.on("ConnectionChanged", connectionChangedSpy);
+            spyOn(deviceSettings, "retrieve").andReturn("wifi");
+            spyOn(document, "getElementById").andReturn({style: {}});
         });
 
         it("calls the ConnectionChanged handler", function () {
