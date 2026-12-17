@@ -40,4 +40,20 @@ describe("Cordova splashscreen bridge", function () {
         splash.hide();
         expect(ui.hideOverlay).toHaveBeenCalledWith('splashscreen');
     });
+
+    it("lets an iOS app hide the overlay when Cordova omits the splash screen plugin", function () {
+        var win = { navigator: {} },
+            define = jasmine.createSpy("define");
+
+        define.remove = jasmine.createSpy("remove");
+        spyOn(ripple('devices'), "getCurrentDevice").andReturn({ osName: "iOS" });
+        spyOn(ripple('platform/cordova/2.0.0/bridge'), "add");
+        ripple('platform/cordova/3.0.0/spec').initialize(win);
+        win.cordova = { define: define };
+
+        splash.show();
+        expect(ui.hideOverlay).not.toHaveBeenCalled();
+        win.navigator.splashscreen.hide();
+        expect(ui.hideOverlay).toHaveBeenCalledWith('splashscreen');
+    });
 });
