@@ -408,6 +408,89 @@
         margin-block: 3px;
     }
 
+    #ui #devices-container > .info {
+        --ripple-orientation-space: 72px;
+        position: relative;
+        margin-bottom: 0;
+        padding-block: 12px;
+        border-radius: 10px;
+        background: var(--ripple-tint);
+    }
+
+    #ui #device-select {
+        display: block;
+        width: calc(100% - var(--ripple-orientation-space));
+        min-height: 32px;
+        margin: 0 0 0 auto;
+        padding-inline: 5px !important;
+        font-size: clamp(12px, 1.5vw, 13px);
+        font-weight: 650;
+    }
+
+    #ui #device-os:not([hidden]) {
+        display: block;
+        margin-top: 3px;
+        margin-inline-start: calc(var(--ripple-orientation-space) + 5px);
+        color: var(--ripple-muted);
+        font-size: 11px;
+    }
+
+    #ui #devices-container .panel-table {
+        position: absolute;
+        top: 12px;
+        left: 10px;
+        width: auto;
+    }
+
+    #ui #devices-container .panel-table td:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    #ui #devices-container .panel-table td:nth-child(2) {
+        width: auto;
+        height: auto;
+        padding: 0;
+        white-space: nowrap;
+    }
+
+    #ui #devices-container :is(#layout-portrait, #layout-landscape) {
+        box-sizing: border-box;
+        width: 32px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--ripple-border);
+        border-radius: 5px;
+        background: #fff;
+        opacity: 1;
+        transform: none;
+    }
+
+    #ui #devices-container :is(#layout-portrait, #layout-landscape)::before {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: url("dark/images/device.png") center / 12px auto no-repeat;
+        filter: brightness(.28);
+        content: "";
+    }
+
+    #ui #devices-container #layout-landscape::before {
+        transform: rotate(-90deg);
+    }
+
+    #ui #devices-container :is(#layout-portrait, #layout-landscape).layout-selected {
+        border-color: var(--ripple-primary);
+        background: var(--ripple-primary);
+    }
+
+    #ui #devices-container :is(#layout-portrait, #layout-landscape).layout-selected::before {
+        filter: none;
+    }
+
     #ui > .left-panel-collapse {
         display: none;
     }
