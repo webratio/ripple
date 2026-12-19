@@ -358,7 +358,8 @@
         cursor: not-allowed;
     }
 
-    #ui #information-sub-container > .information-summary {
+    #ui #information-sub-container > .information-summary,
+    #ui #settings-container > .info > hr {
         display: none;
     }
 
@@ -454,6 +455,13 @@
     #ui :is(.left, .right) :is(button, input, select, textarea):focus-visible {
         outline: 2px solid var(--ripple-primary);
         outline-offset: 2px;
+    }
+
+    #ui #settings-container .panel-table :is(button, select) {
+        box-sizing: border-box;
+        width: 98px;
+        max-width: 100%;
+        margin-inline: 0;
     }
 
     #ui :is(.left, .right) .panel-table .range-label-left {
