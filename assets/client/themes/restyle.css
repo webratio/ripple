@@ -293,21 +293,6 @@
 
     #ui .device-settings-group {
         margin-top: 12px;
-        padding: 0 10px;
-        overflow: hidden;
-        border: 1px solid var(--ripple-border);
-        border-radius: 6px;
-        background: #fff;
-    }
-
-    #ui .device-settings-group > h3 {
-        margin: 0 -10px;
-        padding: 7px 10px;
-        border-bottom: 1px solid var(--ripple-border);
-        background: var(--ripple-tint);
-        color: var(--ripple-ink);
-        font-size: 14px;
-        font-weight: 700;
     }
 
     #ui .device-settings-group > .panel-table {
@@ -579,13 +564,14 @@
         container-type: inline-size;
     }
 
-    #ui .geo-group + .geo-group {
+    #ui .geo-group + .geo-group,
+    #ui .device-settings-group + .device-settings-group {
         margin-top: 12px;
         padding-top: 10px;
         border-top: 1px solid var(--ripple-border);
     }
 
-    #ui .geo-group > h3 {
+    #ui :is(.geo-group, .device-settings-group) > h3 {
         margin: 0 0 8px;
         font-size: 14px;
         font-weight: 700;
