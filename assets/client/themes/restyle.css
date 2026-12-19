@@ -75,7 +75,9 @@
     #ui > .middle {
         grid-area: 1 / 1 / 5 / 2;
         top: auto;
+        box-sizing: border-box;
         min-width: 0;
+        max-height: 100vh;
         margin: 0;
         padding: 54px 15px 24px;
         overflow: auto;
