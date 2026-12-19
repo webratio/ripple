@@ -81,6 +81,24 @@
         overflow: auto;
     }
 
+    #ui #preview-project-title {
+        position: absolute;
+        top: 14px;
+        left: 18px;
+        max-width: calc(100% - 60px);
+        margin: 0;
+        overflow: hidden;
+        color: var(--ripple-ink);
+        font-size: 18px;
+        font-weight: 650;
+        line-height: 1.35;
+        letter-spacing: -.025em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #ui #preview-project-title:empty { display: none; }
+
     #ui #device-container {
         margin: 0 auto !important;
         padding: 14px 8px;
@@ -338,6 +356,57 @@
     #ui input[type="checkbox"]:disabled {
         opacity: .58;
         cursor: not-allowed;
+    }
+
+    #ui #information-sub-container > .information-summary {
+        display: none;
+    }
+
+    #ui #information-sub-container {
+        container-type: inline-size;
+    }
+
+    #ui #information-sub-container > section:not(.information-summary):has(> label + span.text-is-selectable) {
+        display: inline-grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 6px;
+        box-sizing: border-box;
+        width: 50%;
+        padding-block: 4px;
+        padding-inline-end: 8px;
+        border-bottom: 1px solid var(--ripple-border);
+        vertical-align: top;
+    }
+
+    #ui #information-sub-container > section > label {
+        padding: 0;
+        color: var(--ripple-ink);
+        font-weight: 650;
+    }
+
+    #ui #information-sub-container > section > label + .text-is-selectable {
+        padding: 0;
+        color: var(--ripple-muted);
+        font-weight: 400;
+        overflow-wrap: anywhere;
+    }
+
+    #ui #information-sub-container > section:has(> label + div.text-is-selectable) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 4px;
+        padding-block-start: 8px;
+    }
+
+    #ui #information-sub-container > section > label + div.text-is-selectable {
+        padding-left: 0 !important;
+    }
+
+    @container (max-width: 290px) {
+        #ui #information-sub-container > section:not(.information-summary):has(> label + span.text-is-selectable) {
+            width: 100%;
+        }
     }
 
     #ui :is(.left, .right) .info a {
