@@ -183,11 +183,6 @@
         font: 13px/1.45 "Segoe UI", Arial, sans-serif !important;
     }
 
-    #ui > :is(.left, .right):has(.ui-sortable-helper) {
-        overflow: visible;
-        z-index: 52;
-    }
-
     #ui > .right:has(> #settings-container)::before {
         display: block;
         margin: 10px 20px 5px;
@@ -277,29 +272,6 @@
 
     #ui :is(.left, .right) .ui-box-open .collapse-handle::after {
         transform: rotate(225deg);
-    }
-
-    #ui :is(.left, .right) .drag-handle {
-        top: calc(50% - 8px);
-        right: auto;
-        left: -15px;
-        border: 0;
-        background: transparent;
-    }
-
-    #ui :is(.left, .right) .drag-handle .ui-icon {
-        background-image: url("dark/images/ui-icons_222222_256x240.png");
-    }
-
-    @media (hover: hover) {
-        #ui :is(.left, .right) .drag-handle {
-            opacity: 0;
-        }
-
-        #ui :is(.left, .right) .info-header:hover .drag-handle,
-        #ui :is(.left, .right) .drag-handle:active {
-            opacity: .65;
-        }
     }
 
     #ui :is(.left, .right) .info {
