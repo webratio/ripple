@@ -18,6 +18,9 @@
  * under the License.
  *
  */
+
+@import url("themes/restyle.css"); /* csslint allow:import */
+
 /* ------------------------------>
     Global */
 
@@ -37,24 +40,6 @@ input, textarea, keygen, select, button, isindex, datagrid {
     margin-left: 0;
     margin-right: 0;
     resize: none;
-}
-
-.logo {
-    background-size: 40%;
-    background-repeat: no-repeat;
-    position: absolute;
-    left: 395px;
-    top: 8px;
-    width: 200px;
-    height: 70px;
-}
-
-.beta {
-    -webkit-transform: rotate(-35deg);
-    transform: rotate(-35deg);
-    position: absolute;
-    left: 390px;
-    top: 7px;
 }
 
 .main {
@@ -136,49 +121,19 @@ section, header, footer, aside, nav { display: block; }
 
 
 /* ------------------------------>
-    Top Section */
-
-.top-content{
-    margin: 0 auto;
-    position: relative;
-    width: 1px;
-}
-
-.top-content img{
-    position: absolute;
-    top: 0;
-    left: -160px;
-    width: 200px;
-}
-
-.irrelevant {
-    display: none;
-}
-
-
-/* ------------------------------>
     Middle/Device Wrapper Section */
 
 .middle {
-    margin: 0 auto;
-    top: 75px;
     position: relative;
 }
 
 .viewport-wrapper {
-    -webkit-border-radius: 5px;
-    border-radius: 5px;
     position: relative;
     overflow: hidden;
 }
 
 .device-wrapper {
     position: relative;
-    padding: 144px 0 0 41px;
-    padding: 55px 25px 105px 25px;
-    -webkit-border-radius: 20px;
-    border-radius: 20px;
-    margin: 0 auto;
 }
 
 #document {
@@ -188,20 +143,8 @@ section, header, footer, aside, nav { display: block; }
     height: inherit;
 }
 
-.device-wrapper-landscape {
-    padding: 25px 105px 25px 55px;
-}
-
 /* ------------------------------>
     Panel (left/right) Section */
-
-section.right, section.left{
-    position: absolute;
-    top: 0;
-    max-height: 100%;
-    padding: 0;
-    width: 344px;
-}
 
 .top {
     position: absolute;
@@ -211,10 +154,6 @@ section.right, section.left{
     margin-left: auto;
     top: 0;
 }
-
-section.right { right: 0; }
-
-section.left { left: 0; }
 
 .sortable > section:not(.ui-box-open):hover {
     opacity: 0.9;
@@ -560,23 +499,7 @@ section.left { left: 0; }
 
 #layout-portrait, #layout-landscape {
     display: inline-block;
-    width:16px;
-    height:28px;
     cursor: pointer;
-    padding: 0 10px 0 10px;
-}
-
-#layout-landscape {
-    -webkit-transform: rotate(-90deg);
-    transform: rotate(-90deg);
-}
-
-.layout-selected {
-    opacity: 1.0;
-}
-
-.layout-not-selected {
-    opacity: 0.4;
 }
 
 /* ------------------------------>
@@ -767,55 +690,16 @@ section.left { left: 0; }
 /* ------------------------------>
     UI.Platform */
 
-#device-select {
-    width: 100%;
-    margin: 0.5em 0;
-}
-
 #change-platform {
     width: 100%;
     margin: 0.5em 0;
 }
 
 /* ------------------------------>
-    Device Wrapper */
-
-.device-wrapper {
-    background: #1e1e1e;
-    border: solid rgba(204, 204, 204, 0.9);
-    -webkit-box-shadow: 0 0 15px rgba(153, 153, 153, 0.75);
-    box-shadow: 0 0 15px rgba(153, 153, 153, 0.75);
-}
-
-.viewport-wrapper {
-    background: url(images/ui-bg-hashed.png) repeat;
-    border: 2px solid rgba(204, 204, 204, 0.75);
-}
-/* ------------------------------>
     Panel collapse icons */
 
-.right-panel-collapse, .left-panel-collapse {
-    position: absolute;
-    top: 5px;
-    opacity: 0.8;
-    cursor: pointer;
-    z-index: 50;
-}
-
-.right-panel-collapse:hover, .left-panel-collapse:hover {
-    opacity: 0.5;
-}
-
-.right-panel-collapse:active, .left-panel-collapse:active {
-    opacity: 1;
-}
-
-.left-panel-collapse {
-    left: 345px;
-}
-
 .right-panel-collapse {
-    right: 345px;
+    cursor: pointer;
 }
 
 #options-menu {
@@ -1358,10 +1242,6 @@ fieldset {
 #config-container {
     display: none
 } 
-.logo {
-    background-size: 100%;
-} 
-
 #splashscreen {
 	width: 100%; height: 100%;
 	background: black;

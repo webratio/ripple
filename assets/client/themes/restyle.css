@@ -1,0 +1,510 @@
+/*
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ *
+ */
+
+/* Emulator workspace
+ *
+ * The existing sections share the sidebar visually. The arrow class
+ * remains the source of the open state maintained by the panel controller.
+ */
+@property --ripple-sidebar-open {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+@supports selector(:has(*)) {
+    #ui {
+        --ripple-sidebar-width: clamp(384px, 33%, 432px);
+        --ripple-tint: #edf5fb;
+        --ripple-ink: #123b6d;
+        --ripple-muted: #416999;
+        --ripple-border: #c8dbed;
+        --ripple-panel-bg: linear-gradient(180deg, #f8fbfe, #fff);
+        --ripple-link: #315f8d;
+        --ripple-primary: #0e559c;
+        --ripple-primary-hover: #0a477f;
+        --ripple-device-zoom: .51;
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) calc(var(--ripple-sidebar-width) * var(--ripple-sidebar-open));
+        grid-template-rows: 46px auto auto 1fr;
+        min-height: 100vh;
+        background: var(--ripple-tint);
+        font-family: "Segoe UI", Arial, sans-serif;
+        transition: --ripple-sidebar-open 200ms ease-in-out;
+    }
+
+    #ui::before {
+        grid-area: 2 / 2 / 5 / 3;
+        min-width: 0;
+        border-left: 1px solid var(--ripple-border);
+        background: #fff;
+        content: "";
+    }
+
+    #ui > .logo {
+        grid-area: 1 / 2 / 2 / 3;
+        position: static;
+        width: auto;
+        height: auto;
+        min-width: 0;
+        background:
+            url("../images/ripplelogo.png") 12px center / 106px auto no-repeat,
+            linear-gradient(110deg, #285d91, #22527f);
+        pointer-events: none;
+    }
+
+    #ui > .middle {
+        grid-area: 1 / 1 / 5 / 2;
+        top: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 54px 15px 24px;
+        overflow: auto;
+    }
+
+    #ui #device-container {
+        margin: 0 auto !important;
+        padding: 14px 8px;
+        border: 1px solid #263d55;
+        border-radius: 46px;
+        background: #142131;
+        box-shadow: inset 0 0 0 1px #7f94a9, 0 23px 54px rgba(24, 40, 58, .17);
+        zoom: var(--ripple-device-zoom);
+    }
+
+    #ui #device-container::before,
+    #ui #device-container::after {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        content: "";
+    }
+
+    #ui #device-container::before {
+        top: 17px;
+        left: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #0c111c;
+        box-shadow: inset 0 0 0 1px #364055;
+        transform: translateX(-50%);
+    }
+
+    #ui #device-container::after {
+        bottom: 6px;
+        left: 34%;
+        width: 32%;
+        height: 4px;
+        border-radius: 2px;
+        background: #c9cddd;
+    }
+
+    #ui #device-container.device-wrapper-landscape::before {
+        top: 50%;
+        left: 17px;
+        transform: translateY(-50%);
+    }
+
+    #ui #device-container.device-wrapper-landscape::after {
+        left: 42%;
+        width: 16%;
+    }
+
+    #ui #viewport-container {
+        border: 2px solid #263d55;
+        border-radius: 35px;
+        background: #fff;
+    }
+
+    /* Scale the embedded app visually without rounding its emulated viewport. */
+    #ui #document {
+        zoom: calc(1 / var(--ripple-device-zoom));
+        transform: scale(var(--ripple-device-zoom));
+        transform-origin: top left;
+    }
+
+    #ui > .left {
+        grid-area: 2 / 2 / 3 / 3;
+    }
+
+    #ui > .right {
+        grid-area: 3 / 2 / 4 / 3;
+    }
+
+    /* Preserve the controller's inline state, but override its legacy offsets and
+     * fades because both groups of sections are now in the same grid column. */
+    #ui > :is(.left, .right) {
+        position: relative;
+        inset: auto !important;
+        opacity: 1 !important;
+        width: auto;
+        min-width: 0;
+        max-height: none;
+        overflow: clip;
+        color: var(--ripple-ink);
+        font: 13px/1.45 "Segoe UI", Arial, sans-serif !important;
+    }
+
+    #ui > :is(.left, .right):has(.ui-sortable-helper) {
+        overflow: visible;
+        z-index: 52;
+    }
+
+    #ui > .right:has(> #settings-container)::before {
+        display: block;
+        margin: 10px 20px 5px;
+        content: "Simulation";
+    }
+
+    #ui > :is(.left, .right) > .ui-box {
+        margin: 0 16px;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--ripple-ink);
+    }
+
+    #ui > .left > .ui-box:first-child {
+        margin-top: 6px;
+    }
+
+    #ui :is(.left, .right) .info-header {
+        border-bottom: 1px solid var(--ripple-border);
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    #ui :is(.left, .right) .collapse-handle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 17px;
+        padding: 10px 22px 10px 4px;
+    }
+
+    #ui > .right:has(> #settings-container)::before,
+    #ui #devices-container > .info-header {
+        font-size: 18px;
+        font-weight: 650;
+        letter-spacing: -.025em;
+    }
+
+    #ui #devices-container > .info-header {
+        border-bottom: 0;
+    }
+
+    #ui #devices-container > .info-header .collapse-handle {
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    #ui :is(.left, .right) :where(#settings-container, #devicesettings-panel-container, #gps-container,
+        #push-container, #platform-events-container, #information-container, #battery-status-container) .collapse-handle::before {
+        content: "";
+        flex: 0 0 16px;
+        height: 16px;
+        color: var(--ripple-muted);
+        background: currentColor;
+        mask: url("dark/images/ui-icons_222222_256x240.png") var(--ripple-section-icon) no-repeat;
+    }
+
+    #ui #settings-container { --ripple-section-icon: -192px -112px; }
+    #ui #devicesettings-panel-container { --ripple-section-icon: -32px -176px; }
+    #ui #gps-container { --ripple-section-icon: -144px -144px; }
+    #ui #push-container { --ripple-section-icon: -32px -144px; }
+    #ui #platform-events-container { --ripple-section-icon: 0 -160px; }
+    #ui #information-container { --ripple-section-icon: -16px -144px; }
+    #ui #battery-status-container { --ripple-section-icon: -96px -176px; }
+
+    #ui :is(.left, .right) .ui-box-open .collapse-handle::before {
+        color: var(--ripple-primary);
+    }
+
+    #ui :is(.left, .right) .collapse-handle::after,
+    #ui > .right-panel-collapse > .ui-icon::after {
+        width: 7px;
+        height: 7px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        content: "";
+    }
+
+    #ui :is(.left, .right) .collapse-handle::after {
+        position: absolute;
+        top: calc(50% - 5px);
+        right: 7px;
+        color: var(--ripple-muted);
+        transform: rotate(45deg);
+    }
+
+    #ui :is(.left, .right) .ui-box-open .collapse-handle::after {
+        transform: rotate(225deg);
+    }
+
+    #ui :is(.left, .right) .drag-handle {
+        top: calc(50% - 8px);
+        right: auto;
+        left: -15px;
+        border: 0;
+        background: transparent;
+    }
+
+    #ui :is(.left, .right) .drag-handle .ui-icon {
+        background-image: url("dark/images/ui-icons_222222_256x240.png");
+    }
+
+    @media (hover: hover) {
+        #ui :is(.left, .right) .drag-handle {
+            opacity: 0;
+        }
+
+        #ui :is(.left, .right) .info-header:hover .drag-handle,
+        #ui :is(.left, .right) .drag-handle:active {
+            opacity: .65;
+        }
+    }
+
+    #ui :is(.left, .right) .info {
+        margin: 7px 0 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--ripple-border);
+        border-radius: 8px;
+        background: var(--ripple-panel-bg);
+        color: var(--ripple-ink);
+    }
+
+    #ui :is(.left, .right) :is(.panel-table td, .ui-text-label) {
+        color: var(--ripple-ink);
+    }
+
+    #ui :is(.left, .right) .info p {
+        color: var(--ripple-muted);
+    }
+
+    #ui input[type="checkbox"] {
+        display: inline-grid;
+        box-sizing: border-box;
+        width: 34px;
+        height: 20px;
+        margin: 0;
+        padding: 2px;
+        appearance: none;
+        align-items: center;
+        vertical-align: middle;
+        border: 1px solid #8da7c3;
+        border-radius: 999px;
+        background: #dbe6f1;
+        cursor: pointer;
+    }
+
+    #ui input[type="checkbox"]::before {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 3px #49678466;
+        content: "";
+    }
+
+    #ui input[type="checkbox"]:checked {
+        border-color: var(--ripple-primary);
+        background: var(--ripple-primary);
+    }
+
+    #ui input[type="checkbox"]:checked::before {
+        justify-self: end;
+    }
+
+    #ui input[type="checkbox"]:disabled {
+        opacity: .58;
+        cursor: not-allowed;
+    }
+
+    #ui :is(.left, .right) .info a {
+        color: var(--ripple-link);
+        font: inherit;
+        text-decoration: underline;
+    }
+
+    #ui :is(.left, .right) :is(select, input[type="text"], input[type="number"], textarea) {
+        box-sizing: border-box;
+        max-width: 100%;
+        border: 1px solid var(--ripple-border);
+        border-radius: 5px;
+        background: #fff;
+        color: var(--ripple-ink);
+        font-family: inherit;
+    }
+
+    #ui :is(.left, .right) select {
+        appearance: auto;
+    }
+
+    #ui :is(.left, .right) input[type="range"] {
+        accent-color: var(--ripple-primary);
+    }
+
+    #ui :is(.left, .right) button,
+    #ui :is(.left, .right) input[type="file"]::file-selector-button,
+    #ui > .right-panel-collapse {
+        min-height: 32px;
+        border: 1px solid var(--ripple-primary);
+        border-radius: 5px;
+        background: var(--ripple-primary);
+        color: #fff;
+        font: 650 12px/1.3 "Segoe UI", Arial, sans-serif;
+        transition: background-color 150ms;
+    }
+
+    #ui :is(.left, .right) button:not(:disabled):hover,
+    #ui :is(.left, .right) input[type="file"]::file-selector-button:hover,
+    #ui > .right-panel-collapse:hover {
+        background-color: var(--ripple-primary-hover);
+    }
+
+    #ui :is(.left, .right) :is(button, input, select, textarea):focus-visible {
+        outline: 2px solid var(--ripple-primary);
+        outline-offset: 2px;
+    }
+
+    #ui :is(.left, .right) .panel-table .range-label-left {
+        display: inline-block;
+        position: static;
+        width: 44px;
+        margin: 0 4px 0 0;
+        padding: 0;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    #ui :is(.left, .right) .range-label-left + input[type="range"] {
+        box-sizing: border-box;
+        width: calc(100% - 56px);
+        margin: 0;
+        vertical-align: middle;
+    }
+
+    #ui #platform-events-container > .info > button {
+        margin-block: 3px;
+    }
+
+    #ui > .left-panel-collapse {
+        display: none;
+    }
+
+    #ui > .right-panel-collapse {
+        display: grid;
+        position: absolute;
+        top: 6px;
+        right: 12px !important;
+        box-sizing: border-box;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-color: rgba(255, 255, 255, .45);
+        opacity: 1;
+        z-index: 51;
+    }
+
+    #ui > .right-panel-collapse > .ui-icon {
+        display: grid;
+        width: 16px;
+        height: 16px;
+        place-items: center;
+        background: none;
+    }
+
+    #ui > .right-panel-collapse > .ui-icon::after {
+        transform: translateX(-2px) rotate(-45deg);
+    }
+
+    #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) {
+        --ripple-sidebar-open: 0;
+    }
+
+    #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w)::before,
+    #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) > :is(.logo, .left, .right) {
+        position: absolute;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) > .right-panel-collapse {
+        position: absolute;
+        top: 6px;
+        right: 0 !important;
+        border-color: transparent;
+        border-radius: 5px 0 0 5px;
+        background: transparent;
+        color: var(--ripple-ink);
+    }
+
+    #ui > .right-panel-collapse > .ui-icon-arrowthick-1-w::after {
+        transform: translateX(2px) rotate(135deg);
+    }
+
+    @media (max-width: 680px) {
+        #ui, #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) {
+            --ripple-device-zoom: .48;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto 46px auto auto 1fr;
+            transition: none;
+        }
+
+        #ui::before {
+            grid-area: 3 / 1 / 6 / 2;
+        }
+
+        #ui > .middle { grid-area: 1 / 1 / 2 / 2; }
+        #ui > .logo {
+            grid-area: 2 / 1 / 3 / 2;
+            background-position: 14px center, center;
+        }
+        #ui > .left { grid-area: 3 / 1 / 4 / 2; }
+        #ui > .right { grid-area: 4 / 1 / 5 / 2; }
+        #ui > .right-panel-collapse {
+            grid-area: 2 / 1 / 3 / 2;
+            position: relative;
+            top: auto;
+            right: auto !important;
+            align-self: center;
+            justify-self: end;
+            margin-right: 12px;
+        }
+        #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) {
+            grid-template-rows: auto 0px auto auto 1fr;
+        }
+        #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) > .right-panel-collapse {
+            grid-area: auto;
+            margin: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #ui,
+        #ui :is(.left, .right) button,
+        #ui > .right-panel-collapse {
+            transition: none;
+        }
+    }
+}
