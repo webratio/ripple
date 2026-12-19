@@ -471,6 +471,10 @@
         margin-inline: 0;
     }
 
+    #ui #settings-container .panel-table tr:has(#settings-xhr-proxy) > td {
+        padding-block-end: 5px;
+    }
+
     #ui #settings-container .panel-table tr:has(#settings-resetlocaldata) > td {
         padding-block-start: 5px;
     }
