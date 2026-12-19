@@ -26,26 +26,14 @@
         </section>
     </section>
     <section id="push" class="info ui-widget-content ui-corner-all" style="display: none;">
-        <section class="push-info">
-            <table id="push-fields" class="panel-table">
-                <tr>
-                    <td><label class="ui-text-label">Notifications</label></td>
-                    <td><select id="notifications-select" class="ui-state-default ui-corner-all" ><option value="default">choose...</option></select></td>
-                </tr>
-            </table>
-            <table class="panel-table">
-                <tr>
-                    <td id="push-parameters-input" colspan="2">
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-                        <button id="push-send" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only">
-                            <span class="ui-button-text">Send</span>
-                        </button>
-                    </td>
-                </tr>
-            </table>
-        </section>
+        <div class="notification-controls">
+            <select id="notifications-select" class="ui-state-default ui-corner-all" aria-label="Notification" disabled>
+                <option value="" selected>No notifications configured</option>
+            </select>
+            <button type="button" id="push-send" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" disabled>
+                <span class="ui-button-text">Send</span>
+            </button>
+        </div>
+        <div id="push-parameters-input" hidden></div>
     </section>
 </section>
