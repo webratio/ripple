@@ -319,6 +319,56 @@
         color: var(--ripple-muted);
     }
 
+    #ui .device-settings-group {
+        margin-top: 12px;
+        padding: 0 10px;
+        overflow: hidden;
+        border: 1px solid var(--ripple-border);
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    #ui .device-settings-group > h3 {
+        margin: 0 -10px;
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--ripple-border);
+        background: var(--ripple-tint);
+        color: var(--ripple-ink);
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    #ui .device-settings-group > .panel-table {
+        table-layout: fixed;
+    }
+
+    #ui .device-settings-group td {
+        height: auto;
+        padding: 7px 0;
+    }
+
+    #ui .device-settings-group tr + tr td {
+        border-top: 1px solid var(--ripple-border);
+    }
+
+    #ui .device-settings-group td:first-child {
+        padding-inline-end: 8px;
+    }
+
+    #ui .device-settings-group td:nth-child(2) {
+        width: 43%;
+    }
+
+    #ui .device-settings-group label.ui-text-label {
+        padding: 0;
+    }
+
+    #ui .device-settings-group select {
+        width: 100%;
+        min-height: 32px;
+        padding-inline: 8px !important;
+    }
+
     #ui input[type="checkbox"] {
         display: inline-grid;
         box-sizing: border-box;
