@@ -646,10 +646,6 @@ section, header, footer, aside, nav { display: block; }
     clear: both;
 }
 
-.information-widgetname {
-    font-weight: bold;
-}
-
 #emulator-booting {
     position: absolute;
     width: 100%;
