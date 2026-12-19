@@ -406,18 +406,6 @@ section, header, footer, aside, nav { display: block; }
     background: rgba(0,0,0,1.0);
 }
 
-.overlay-menu-box::-webkit-scrollbar {
-    width: 0.50em;
-    -webkit-border-radius: 1em;
-    border-radius: 1em;
-}
-
-.overlay-menu-box::-webkit-scrollbar-thumb {
-    background: #0f55ad;
-    -webkit-border-radius: 1em;
-    border-radius: 1em;
-}
-
 .overlay-menu-item, .overlay-menu-item-default {
     width: 100%;
     display:block;
@@ -827,33 +815,31 @@ section, header, footer, aside, nav { display: block; }
     Main Scrolling */
 
 ::-webkit-scrollbar {
-    width: 0.5em;
-    height: 0.5em;
-    background-color: #222222;
-    opacity: 0.5;
+    width: 10px;
+    height: 10px;
 }
 
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner,
 ::-webkit-resizer {
-    -webkit-border-radius: 4px;
-    border-radius: 4px;
-    background-color: #333333;
+    background-color: #edf5fb;
 }
 
 ::-webkit-scrollbar-thumb {
-    min-height: 0.8em;
-    min-width: 0.8em;
-    margin: 0 .25em;
-    -webkit-border-radius: 4px;
-    border-radius: 4px;
-    background-color: #333333;
+    min-width: 24px;
+    min-height: 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: #6d8eaf;
+    background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #444444;
+    background-color: #527ba1;
 }
 
 ::-webkit-scrollbar-thumb:active {
-    background-color: #555555;
+    background-color: #3a6189;
 }
 
 /* ------------------------------>
