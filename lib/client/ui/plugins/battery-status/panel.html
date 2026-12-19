@@ -27,22 +27,16 @@
     </section>
 
     <section class="info ui-widget-content ui-corner-all" style="display: none;">
-        <table class="panel-table">
-            <tr id="battery-level-container">
-                <td><span class="ui-text-label">Battery Level</span></td>
-                <td>
-                    <label id="battery-level-label" class="range-label-left">100 %</label>
-                    <input id="battery-level" type="range" value="100" min="0" max="100" class="ui-state-default ui-corner-all">
-                </td>
-            </tr>
-            <tr id="is-plugged-container">
-                <td>
-                    <span class="ui-text-label">Is Plugged</span>
-                </td>
-                <td>
-                    <input id="is-plugged" type="checkbox" />
-                </td>
-            </tr>
-        </table>
+        <div class="battery-controls">
+            <div id="battery-level-container" class="battery-setting">
+                <label class="ui-text-label" for="battery-level">Battery Level</label>
+                <input id="battery-level" type="number" value="100" min="0" max="100" step="1" aria-describedby="battery-percent-unit">
+                <span id="battery-percent-unit">%</span>
+            </div>
+            <div id="is-plugged-container" class="battery-setting">
+                <label class="ui-text-label" for="is-plugged">Plugged in</label>
+                <input id="is-plugged" type="checkbox">
+            </div>
+        </div>
     </section>
 </section>
