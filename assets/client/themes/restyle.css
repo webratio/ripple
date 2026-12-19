@@ -732,7 +732,7 @@
         margin-block: 3px;
     }
 
-    #ui #devices-container > .info {
+    #ui #devices-container .info {
         --ripple-orientation-space: 72px;
         position: relative;
         margin-bottom: 0;
