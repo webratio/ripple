@@ -41,7 +41,6 @@
         --ripple-link: #315f8d;
         --ripple-primary: #0e559c;
         --ripple-primary-hover: #0a477f;
-        --ripple-device-zoom: .51;
         position: relative;
         display: grid;
         grid-template-columns: minmax(0, 1fr) calc(var(--ripple-sidebar-width) * var(--ripple-sidebar-open));
@@ -108,7 +107,6 @@
         border-radius: 46px;
         background: #142131;
         box-shadow: inset 0 0 0 1px #7f94a9, 0 23px 54px rgba(24, 40, 58, .17);
-        zoom: var(--ripple-device-zoom);
     }
 
     #ui #device-container::before,
@@ -154,13 +152,6 @@
         border: 2px solid #263d55;
         border-radius: 35px;
         background: #fff;
-    }
-
-    /* Scale the embedded app visually without rounding its emulated viewport. */
-    #ui #document {
-        zoom: calc(1 / var(--ripple-device-zoom));
-        transform: scale(var(--ripple-device-zoom));
-        transform-origin: top left;
     }
 
     #ui > .left {
@@ -882,7 +873,6 @@
 
     @media (max-width: 680px) {
         #ui, #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) {
-            --ripple-device-zoom: .48;
             grid-template-columns: minmax(0, 1fr);
             grid-template-rows: auto 46px auto auto 1fr;
             transition: none;
