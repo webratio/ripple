@@ -35,6 +35,7 @@
     "build": "jake build",
     "test": "jake test",
     "test:server": "node --test test/integration/server/*.cjs",
+    "test:browser": "node --test --test-timeout=90000 test/integration/browser/hosted.cjs",
     "lint": "jake lint",
     "btest": "jake btest",
     "prepack": "npx wr-license-checker"
@@ -57,6 +58,8 @@
     "cssmin": "0.3.1",
     "html-minifier": "0.4.5",
     "jake": "^8.0.15",
+    "jquery": "4.1.0",
+    "jquery-ui": "1.14.2",
     "jsdom": "11.12.0",
     "jshint": "^2.9.5",
     "jWorkflow": "0.x.x",

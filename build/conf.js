@@ -18,6 +18,11 @@
  * under the License.
  *
  */
+var jqueryIncludes = [
+    "../node_modules/jquery/dist/jquery.js",
+    "../node_modules/jquery-ui/dist/jquery-ui.js"
+];
+
 module.exports = {
     APPNAME: "Ripple Mobile Environment Emulator",
     LICENSE: "LICENSE",
@@ -33,10 +38,8 @@ module.exports = {
     DEPLOY: __dirname + "/../pkg/",
     SPACES_AND_TABS: /\n+|\s+|\t{2,}/g,
     ESCAPED_QUOTES: '\'+"\'"+\'',
-    thirdpartyIncludes: [
-        "ripple-require.js",
-        "jquery.js",
-        "jquery.ui.js",
+    jqueryIncludes: jqueryIncludes,
+    thirdpartyIncludes: ["ripple-require.js"].concat(jqueryIncludes, [
         "Math.uuid.js",
         "jXHR.js",
         "3d.js",
@@ -146,5 +149,5 @@ module.exports = {
         "../thirdparty/locale/no.js",
         "../thirdparty/locale/zh.js",
         "../node_modules/accounting/accounting.js"
-    ]
+    ])
 };

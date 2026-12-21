@@ -35,6 +35,9 @@ html, body {
     font-family: "Helvetica", Arial, sans-serif;
 }
 
+.ui-dialog { position: absolute; }
+.ui-dialog .ui-dialog-titlebar-close.ui-button { right: .3rem; font-size: 0; }
+
 input, textarea, keygen, select, button, isindex, datagrid {
     font-size: 1em;
     margin-left: 0;
