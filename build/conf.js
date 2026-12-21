@@ -37,7 +37,6 @@ module.exports = {
         "ripple-require.js",
         "jquery.js",
         "jquery.ui.js",
-        "jquery.tooltip.js",
         "Math.uuid.js",
         "jXHR.js",
         "3d.js",

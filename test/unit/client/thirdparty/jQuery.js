@@ -32,8 +32,5 @@ describe("jquery", function () {
         expect(typeof jQuery.ui.accordion).toEqual("function");
     });
 
-    itBrowser("tooltip is an abated object", function () {
-        expect(typeof jQuery.tooltip).toEqual("object");
-    });
 
 });
