@@ -75,7 +75,7 @@ describe("cordova compass bridge", function () {
             expect(window.setInterval).toHaveBeenCalledWith(jasmine.any(Function), 50);
         });
 
-        it("the interval function calls the success callback with the AccelerometerInfoChangedEvent", function () {
+        it("the interval function calls the success callback with the current heading", function () {
             var s = jasmine.createSpy("success"),
                 f = jasmine.createSpy("fail");
 
