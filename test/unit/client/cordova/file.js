@@ -268,6 +268,80 @@ describe("Cordova file bridge", function () {
         });
     });
 
+    describe("temporary image preview URLs", function () {
+        var originalEntry, originalFile,
+            filename = "image1.png",
+            cordovaURL = "cdvfile://localhost/temporary/image1.png";
+
+        beforeEach(function () {
+            originalEntry = Object.getOwnPropertyDescriptor(window, "Entry");
+            originalFile = window.File;
+        });
+
+        afterEach(function () {
+            if (originalEntry) {
+                Object.defineProperty(window, "Entry", originalEntry);
+            } else {
+                delete window.Entry;
+            }
+            window.File = originalFile;
+        });
+
+        function createImageEntry(toURL) {
+            var ready = document.createEvent("Event");
+
+            function Entry() {}
+            function FileEntry() {
+                this.name = filename;
+            }
+
+            Entry.prototype.toURL = toURL;
+            Entry.prototype.toInternalURL = function () {
+                return this.name ? cordovaURL : undefined;
+            };
+            FileEntry.prototype = Object.create(Entry.prototype);
+
+            window.Entry = Entry;
+            window.File = function () {};
+            ready.initEvent("deviceready", false, false);
+            document.dispatchEvent(ready);
+            return new FileEntry();
+        }
+
+        function expectBrowserImageURL(entry) {
+            var expected = "filesystem:" + document.location.origin + "/temporary/" + filename;
+            expect(entry.nativeURL).toEqual(expected);
+            expect(entry.toURL()).toEqual(expected);
+        }
+
+        it("returns a browser URL for a selected image on iPhone", function () {
+            var entry = createImageEntry(function () {
+                if (this.nativeURL) {
+                    return this.nativeURL;
+                }
+                return this.toInternalURL() || "file://localhostundefined";
+            });
+
+            expectBrowserImageURL(entry);
+        });
+
+        it("recovers the iPhone image URL when Cordova omits the native path", function () {
+            var entry = createImageEntry(function () {
+                return "file://localhostundefined";
+            });
+
+            expectBrowserImageURL(entry);
+        });
+
+        it("returns a browser URL for a selected image on Android", function () {
+            var entry = createImageEntry(function () {
+                return this.name && document.location.origin + "/__cdvfile_temporary__/" + this.name;
+            });
+
+            expectBrowserImageURL(entry);
+        });
+    });
+
     describe("on requestFileSystem", function () {
         it("throws an exception if called without arguments", function () {
             expect(file.requestFileSystem).toThrow();
