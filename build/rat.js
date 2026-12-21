@@ -59,7 +59,6 @@ module.exports = function () {
         'draw.js',
         'jXHR.js',
         'jquery.js',
-        'jquery.tooltip.js',
         'jquery.ui.js'
     ].forEach(function (excluded) {
         excludeFlags.push('-e', excluded);
