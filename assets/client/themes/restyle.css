@@ -156,6 +156,155 @@
         background: #fff;
     }
 
+    #ui #camera-window {
+        position: relative;
+        background: #1b2c40;
+    }
+
+    #ui .camera-sheet {
+        box-sizing: border-box;
+        border: 1px solid var(--ripple-border, #c8dbed);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 12px 35px rgba(15, 38, 61, .19);
+        color: var(--ripple-ink, #123b6d);
+        font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    #ui .camera-sheet {
+        position: absolute;
+        inset: 0;
+        width: min(370px, calc(100% - 32px));
+        height: max-content;
+        max-height: calc(100% - 32px);
+        margin: auto;
+        overflow: auto;
+    }
+
+    #ui .camera-heading {
+        padding: 14px 18px;
+        border: 0;
+        border-bottom: 1px solid var(--ripple-border, #c8dbed);
+        border-radius: 11px 11px 0 0;
+        background: var(--ripple-tint, #edf5fb);
+        color: var(--ripple-ink, #123b6d);
+        font: 650 17px/1.25 "Segoe UI", Arial, sans-serif;
+    }
+
+    #ui .camera-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #ui .camera-heading h2 {
+        margin: 0;
+        font: inherit;
+    }
+
+    #ui .camera-icon {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 7px;
+        background: #e2eef9;
+        color: var(--ripple-primary);
+    }
+
+    #ui .camera-icon::before,
+    #ui .camera-icon::after {
+        grid-area: 1 / 1;
+        border: 1.5px solid currentColor;
+        content: "";
+    }
+
+    #ui .camera-icon::before { width: 15px; height: 10px; border-radius: 3px; }
+    #ui .camera-icon::after { width: 5px; height: 5px; border-radius: 50%; }
+
+    #ui .camera-content {
+        display: grid;
+        gap: 12px;
+        padding: 16px 18px;
+    }
+
+    #ui .camera-content p {
+        margin: 0;
+        color: var(--ripple-muted, #416999);
+        font-size: 13px;
+    }
+
+    #ui .camera-preview {
+        display: grid;
+        place-items: center;
+        min-height: 132px;
+        padding: 10px;
+        border: 1px dashed #9cb8d1;
+        border-radius: 8px;
+        background: #f4f8fc;
+    }
+
+    #ui .camera-preview:has(#camera-result:not(:empty)) { border-style: solid; }
+    #ui #camera-result:empty,
+    #ui #camera-result:not(:empty) + .camera-empty { display: none; }
+    #ui #camera-result { width: 100%; text-align: center; }
+
+    #ui #camera-result :is(img, video, audio) {
+        max-width: 100%;
+        max-height: 155px;
+        height: auto !important;
+        vertical-align: middle;
+    }
+
+    #ui #camera-result audio { width: 100%; }
+
+    #ui .camera-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--ripple-border, #c8dbed);
+        background: #f8fbfe;
+    }
+
+    #ui .camera-actions { justify-content: space-between; }
+
+    #ui #camera-window .ui-button {
+        margin: 0;
+        border: 1px solid var(--ripple-border, #c8dbed);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--ripple-ink, #123b6d);
+        font: 600 13px/1.3 "Segoe UI", Arial, sans-serif;
+    }
+
+    #ui #camera-window .ui-button-text { padding: 9px 12px; }
+
+    #ui #camera-window .ui-button:not(:disabled):hover { background: var(--ripple-tint, #edf5fb); }
+
+    #ui #camera-window :is(#select-file, #take-file) {
+        border-color: var(--ripple-primary, #0e559c);
+        background: var(--ripple-primary, #0e559c);
+        color: #fff;
+    }
+
+    #ui #camera-window :is(#select-file, #take-file):not(:disabled):hover { background: var(--ripple-primary-hover, #0a477f); }
+
+    #ui .camera-sheet:has(#camera-result:not(:empty)) #select-file {
+        border-color: var(--ripple-border);
+        background: #fff;
+        color: var(--ripple-ink);
+    }
+
+    #ui .camera-sheet:has(#camera-result:not(:empty)) #select-file:hover { background: var(--ripple-tint); }
+    #ui #camera-window #camera-cancel { border-color: transparent; background: transparent; color: var(--ripple-muted); }
+    #ui #camera-window #camera-cancel:hover { background: var(--ripple-tint); }
+
+    #ui #camera-window .ui-button:focus-visible {
+        outline: 2px solid var(--ripple-primary, #0e559c);
+        outline-offset: 2px;
+    }
+
     #ui > .left {
         grid-area: 2 / 2 / 3 / 3;
     }

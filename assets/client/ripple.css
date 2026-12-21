@@ -1180,15 +1180,6 @@ fieldset {
 	width: 0;
 }
 
-#camera-result + section {
-	text-align: center;
-	margin-bottom: 6px;
-}
-
-#camera-result + section > .small-button {
-	display: inline-block;
-	width: 31%;
-}
 #options-menu-about {
     display: none
 }  
