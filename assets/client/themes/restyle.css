@@ -161,7 +161,8 @@
         background: #1b2c40;
     }
 
-    #ui .camera-sheet {
+    #ui .camera-sheet,
+    .ui-dialog:has(> #exec-dialog) {
         box-sizing: border-box;
         border: 1px solid var(--ripple-border, #c8dbed);
         border-radius: 12px;
@@ -181,7 +182,8 @@
         overflow: auto;
     }
 
-    #ui .camera-heading {
+    #ui .camera-heading,
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar {
         padding: 14px 18px;
         border: 0;
         border-bottom: 1px solid var(--ripple-border, #c8dbed);
@@ -228,7 +230,8 @@
         padding: 16px 18px;
     }
 
-    #ui .camera-content p {
+    #ui .camera-content p,
+    #exec-dialog .exec-help {
         margin: 0;
         color: var(--ripple-muted, #416999);
         font-size: 13px;
@@ -258,7 +261,8 @@
 
     #ui #camera-result audio { width: 100%; }
 
-    #ui .camera-actions {
+    #ui .camera-actions,
+    #exec-dialog .exec-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -269,7 +273,8 @@
 
     #ui .camera-actions { justify-content: space-between; }
 
-    #ui #camera-window .ui-button {
+    #ui #camera-window .ui-button,
+    #exec-dialog .ui-button {
         margin: 0;
         border: 1px solid var(--ripple-border, #c8dbed);
         border-radius: 6px;
@@ -278,17 +283,21 @@
         font: 600 13px/1.3 "Segoe UI", Arial, sans-serif;
     }
 
-    #ui #camera-window .ui-button-text { padding: 9px 12px; }
+    #ui #camera-window .ui-button-text,
+    #exec-dialog .ui-button-text { padding: 9px 12px; }
 
-    #ui #camera-window .ui-button:not(:disabled):hover { background: var(--ripple-tint, #edf5fb); }
+    #ui #camera-window .ui-button:not(:disabled):hover,
+    #exec-dialog .ui-button:not(:disabled):hover { background: var(--ripple-tint, #edf5fb); }
 
-    #ui #camera-window :is(#select-file, #take-file) {
+    #ui #camera-window :is(#select-file, #take-file),
+    #exec-dialog #exec-success {
         border-color: var(--ripple-primary, #0e559c);
         background: var(--ripple-primary, #0e559c);
         color: #fff;
     }
 
-    #ui #camera-window :is(#select-file, #take-file):not(:disabled):hover { background: var(--ripple-primary-hover, #0a477f); }
+    #ui #camera-window :is(#select-file, #take-file):not(:disabled):hover,
+    #exec-dialog #exec-success:not(:disabled):hover { background: var(--ripple-primary-hover, #0a477f); }
 
     #ui .camera-sheet:has(#camera-result:not(:empty)) #select-file {
         border-color: var(--ripple-border);
@@ -300,7 +309,84 @@
     #ui #camera-window #camera-cancel { border-color: transparent; background: transparent; color: var(--ripple-muted); }
     #ui #camera-window #camera-cancel:hover { background: var(--ripple-tint); }
 
-    #ui #camera-window .ui-button:focus-visible {
+    .ui-dialog:has(> #exec-dialog) { max-width: calc(100vw - 24px); padding: 0; overflow: hidden; }
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar { padding-right: 49px; }
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-title { color: inherit; }
+
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close {
+        right: 12px;
+        display: grid;
+        width: 30px;
+        height: 30px;
+        box-sizing: border-box;
+        margin: -15px 0 0;
+        padding: 0;
+        place-items: center;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #315f8d;
+        cursor: pointer;
+    }
+
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close:is(:hover, :focus-visible) {
+        border-color: #c8dbed;
+        background: #e2eef9;
+        color: #123b6d;
+    }
+
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close::before,
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close::after {
+        grid-area: 1 / 1;
+        width: 13px;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        content: "";
+    }
+
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close::before { transform: rotate(45deg); }
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close::after { transform: rotate(-45deg); }
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close .ui-icon { position: absolute; opacity: 0; }
+    .ui-dialog > #exec-dialog { padding: 16px 18px 0; background: #fff; color: inherit; }
+
+    #exec-dialog .exec-method {
+        margin: 0 0 10px;
+        padding: 8px 10px;
+        overflow-wrap: anywhere;
+        border: 1px solid #c8dbed;
+        border-radius: 6px;
+        background: #edf5fb;
+    }
+
+    #exec-dialog .exec-response-label {
+        display: flex;
+        justify-content: space-between;
+        margin: 12px 0 5px;
+        font-weight: 650;
+    }
+
+    #exec-dialog .exec-response-label span { color: #416999; font-size: 13px; font-weight: 400; }
+
+    #exec-dialog #exec-response {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #c8dbed;
+        border-radius: 6px;
+        background: #f8fbfe;
+        color: inherit;
+        font: 13px/1.6 Consolas, monospace;
+    }
+
+    #exec-dialog .exec-actions { justify-content: flex-end; margin: 14px -18px 0; }
+    #exec-dialog #exec-fail { border-color: #debcc0; color: #8a3238; }
+    #exec-dialog #exec-fail:not(:disabled):hover { background: #fcf1f2; }
+
+    #ui #camera-window .ui-button:focus-visible,
+    #exec-dialog :is(.ui-button, #exec-response):focus-visible,
+    .ui-dialog:has(> #exec-dialog) .ui-dialog-titlebar-close:focus-visible {
         outline: 2px solid var(--ripple-primary, #0e559c);
         outline-offset: 2px;
     }

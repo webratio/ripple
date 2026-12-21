@@ -19,10 +19,12 @@
  *
 -->
 <div id="exec-dialog">
-    <p class="h1"><span id="exec-service"></span>.<span id="exec-action"></span></p>
-    <p> The above method is not supported by the emulator. </p>
-    <p>In order to simulate the execution of the requested action insert a JSON object in the textarea below and select the desired action. <br/>The callback function corresponding to the chosen action will be executed with the provided JSON object as argument.</p>
-    <textarea id="exec-response" rows="10" cols="30" style="width:100%"></textarea><br/>
-    <button id="exec-success">Execute Success Callback</button>
-    <button id="exec-fail">Execute Error Callback</button>
+    <p class="exec-method"><code><span id="exec-service"></span>.<span id="exec-action"></span></code></p>
+    <p class="exec-help">Ripple cannot emulate this method. Choose which callback to simulate.</p>
+    <label class="exec-response-label" for="exec-response">Response JSON <span>Optional</span></label>
+    <textarea id="exec-response" rows="6" cols="30" spellcheck="false"></textarea>
+    <div class="exec-actions">
+        <button type="button" id="exec-fail">Simulate Error</button>
+        <button type="button" id="exec-success">Simulate Success</button>
+    </div>
 </div>
