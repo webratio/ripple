@@ -1138,6 +1138,11 @@
         color: var(--ripple-ink);
     }
 
+    :is(html, body):has(#ui > .right-panel-collapse .ui-icon-arrowthick-1-w),
+    #ui:has(> .right-panel-collapse .ui-icon-arrowthick-1-w) > .middle {
+        scrollbar-width: none;
+    }
+
     #ui > .right-panel-collapse > .ui-icon-arrowthick-1-w::after {
         transform: translateX(2px) rotate(135deg);
     }
