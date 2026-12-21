@@ -54,9 +54,7 @@ module.exports = function () {
         'manifest.json',
         'jquery.js',
         'jasmine',
-        '3d.js',
         'Math.uuid.js',
-        'draw.js',
         'jXHR.js'
     ].forEach(function (excluded) {
         excludeFlags.push('-e', excluded);

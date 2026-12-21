@@ -42,8 +42,6 @@ module.exports = {
     thirdpartyIncludes: ["ripple-require.js"].concat(jqueryIncludes, [
         "Math.uuid.js",
         "jXHR.js",
-        "3d.js",
-        "draw.js",
         "../node_modules/jWorkflow/lib/jWorkflow.js",
         "OpenLayers.js",
         "../node_modules/moment/moment.js",

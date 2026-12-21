@@ -215,15 +215,6 @@ MIT License
  MIT License
 
 -------------------------------------------------------
-* UI.Accelerometer Control (panel plugin) *
-
-Licensed under the MIT license:
-  Copyright (c) 2010 Epic Train Hack
-  Copyright (c) 2011 Research In Motion Limited
-  Contributors: Wolfram Kriesing, Dan Silivestru, Brent Lintner
-  http://www.opensource.org/licenses/mit-license.php
-
--------------------------------------------------------
 * jQuery JavaScript Library *
 
 http://jquery.com/
@@ -277,53 +268,6 @@ mailto:robert@broofa.com
 
 Copyright (c) 2010 Robert Kieffer
 Dual licensed under the MIT and GPL licenses.
-
--------------------------------------------------------
-* Wii Opera SDK - 3D Math Class v2.7.22 2008-12-14 *
-(c) 2007-2008 Daniel Gump. All Rights Reserved.
- http://wiioperasdk.com, http://hullbreachonline.com
- hullbreach@hullbreachonline.com
-
-* Wii Opera SDK - Drawing Class v2.6.16 2008-12-14 *
-(c) 2007-2008 Daniel Gump. All Rights Reserved
-http://wiioperasdk.com, http://hullbreachonline.com
-hullbreach@hullbreachonline.com
-
-  Wii is a trademark of Nintendo Co., Ltd.
-  Opera is a trademark of Opera, ASA.
-  This software package is not associated with either company
-  but was created to support users of both.  Its alternative name
-  when supporting other products is the HULLBREACH SDK.
-
-  Redistribution and use in source and binary forms, with or without
-  modification, are permitted provided that the following conditions
-  are met:
-    * Redistributions of source code must retain the above copyright
-      notice, this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above copyright
-      notice, this list of conditions and the following disclaimer in
-      the documentation and/or other materials provided with the
-      distribution.
-    * Neither the names HULLBREACH ONLINE nor WII OPERA SDK nor the names
-      of its contributors may be used to endorse or promote products
-      derived from this software without specific prior written
-      permission.
-    * If the explicit purpose of the software is not to support the
-      Nintendo Wii or the Opera Web browser, then the names of such must
-      not be used in any derived product. The name shall be the
-      HULLBREACH SDK with a reference link to http://hullbreachonline.
-
-  THIS SOFTWARE IS PROVIDED BY Daniel Gump ''AS IS'' AND ANY EXPRESS OR
-  IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-  DISCLAIMED. IN NO EVENT SHALL Daniel Gump BE LIABLE FOR ANY DIRECT,
-  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-  (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-  STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
-  IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-  POSSIBILITY OF SUCH DAMAGE.
 
 -------------------------------------------------------
 * OpenLayers.js -- OpenLayers Map Viewer Library *

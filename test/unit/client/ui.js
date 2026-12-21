@@ -32,7 +32,6 @@ describe("ui", function () {
     it("initializes core ui plugin modules", function () {
         var plugins = ui.getSystemPlugins(),
             platformPlugins = [ // picked random
-                "accelerometer",
                 "geoView"
             ],
             jWorkflow_order = jWorkflow.order;
