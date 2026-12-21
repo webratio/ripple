@@ -57,9 +57,7 @@ module.exports = function () {
         '3d.js',
         'Math.uuid.js',
         'draw.js',
-        'jXHR.js',
-        'jquery.js',
-        'jquery.ui.js'
+        'jXHR.js'
     ].forEach(function (excluded) {
         excludeFlags.push('-e', excluded);
     });

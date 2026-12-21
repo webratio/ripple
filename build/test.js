@@ -58,18 +58,14 @@ function _extraMocks() {
 
 function _setupEnv(ready) {
     var layout = fs.readFileSync(_c.ASSETS + "client/index.html", "utf-8"),
-        thirdparty = [
-            _c.THIRDPARTY + "jquery.js",
-            _c.THIRDPARTY + "jquery.ui.js"
-        ],
         dom = new jsdom.JSDOM(layout, {
             url: "http://localhost/",
             runScripts: "outside-only"
         }),
         window = dom.window;
 
-    thirdparty.forEach(function (script) {
-        window.eval(fs.readFileSync(script, "utf-8"));
+    _c.jqueryIncludes.forEach(function (script) {
+        window.eval(fs.readFileSync(_c.THIRDPARTY + script, "utf-8"));
     });
     global.window = window;
     global.document = window.document;

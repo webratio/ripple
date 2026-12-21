@@ -290,6 +290,8 @@
     .ui-dialog:has(> #confirm-dialog) .ui-dialog-buttonpane .ui-button-text,
     #ui .error-dialog .ui-button-text { padding: 9px 12px; }
 
+    #exec-dialog .ui-button:not(:has(> .ui-button-text)) { padding: 9px 12px; line-height: 1.4; }
+
     #ui #camera-window .ui-button:not(:disabled):hover,
     #exec-dialog .ui-button:not(:disabled):hover,
     .ui-dialog:has(> #confirm-dialog) .ui-dialog-buttonpane .ui-button:hover,
@@ -385,6 +387,11 @@
     }
 
     .ui-dialog:has(> #confirm-dialog) .ui-dialog-buttonpane .ui-button { min-width: 62px; }
+
+    .ui-dialog:has(> #confirm-dialog) .ui-dialog-buttonpane .ui-button:not(:has(> .ui-button-text)) {
+        padding: calc(9px + .2em) calc(12px + .6em) calc(9px + .3em);
+        line-height: 1.4;
+    }
 
     #exec-dialog .exec-method {
         margin: 0 0 10px;
