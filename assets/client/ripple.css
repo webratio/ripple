@@ -1193,22 +1193,44 @@ fieldset {
     display: none
 } 
 #splashscreen {
-	width: 100%; height: 100%;
-	background: black;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at 50% 43%, rgba(120, 166, 207, .23), transparent 58%),
+        linear-gradient(155deg, #285d91 0%, #22527f 48%, #163957 100%);
 }
-#splashscreen > p { 
-    width: 100%; height: 100%;
-	margin: 0;
-    background: url("images/ripplelogo_small.png") no-repeat center center;
-	animation-name: pulse;
-    animation-duration: 1.4s;
-    animation-fill-mode: both;
-    animation-iteration-count: infinite;
+
+#splashscreen > p {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: url("images/ripplelogo.png") no-repeat center calc(50% - 15px) / min(184px, 62%) auto;
 }
-@keyframes pulse { 
-    0% { transform: scale(0.9); } 
-    50% { transform: scale(1); } 
-    100% { transform: scale(0.9); } 
+
+#splashscreen > p::after {
+    position: absolute;
+    top: calc(50% + 33px);
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(234, 243, 251, .48);
+    box-shadow: -11px 0 rgba(234, 243, 251, .48), 11px 0 rgba(234, 243, 251, .48);
+    transform: translateX(-50%);
+    animation: ripple-splash-wait 1.4s ease-in-out infinite;
+    content: "";
+}
+
+@keyframes ripple-splash-wait {
+    18% { box-shadow: -11px 0 #eaf3fb, 11px 0 rgba(234, 243, 251, .48); }
+    36% { background: #eaf3fb; }
+    54% { box-shadow: -11px 0 rgba(234, 243, 251, .48), 11px 0 #eaf3fb; }
+    72% { background: rgba(234, 243, 251, .48); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #splashscreen > p::after { animation: none; }
 }
 
 #notification {
