@@ -287,6 +287,62 @@ async function checkDialogs(page) {
     }), 'The Package tab should stay visible after selection');
 }
 
+async function checkLanguageSelection(page, origin) {
+    const locale = () => page.evaluate(() => {
+        const select = document.getElementById('device-settings-globalization.locale');
+        const options = Array.from(select.options);
+        const separator = options.findIndex(option => option.disabled);
+        let applied;
+        window.ripple('platform/cordova/2.0.0/bridge/globalization').getLocaleName(result => {
+            applied = result.value;
+        });
+        return {
+            selected: select.value,
+            applied,
+            options: options.filter(option => !option.disabled).map(option => option.value),
+            suggested: separator < 0 ? [] : options.slice(0, separator).map(option => option.value)
+        };
+    });
+
+    await page.evaluate(() => {
+        const app = document.querySelector('#document').contentWindow;
+        const languages = ['it_IT', 'en_US', 'eo', 'EO'];
+        app.wr = { mvc: { mgmt: { Locale: {
+            getAll: () => languages.map(code => ({ getCode: () => code })),
+            refreshApp: () => {}
+        } } } };
+        document.querySelector('#devicesettings-panel-container .collapse-handle').click();
+        const select = document.getElementById('device-settings-globalization.locale');
+        select.value = 'it-it';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        select.click();
+    });
+
+    const italian = await locale();
+    assert.equal(italian.selected, 'it-it', 'Opening the list should preserve the selected language');
+    assert.equal(italian.applied, 'it-IT');
+    assert.deepEqual(italian.suggested.slice().sort(), ['en-us', 'eo', 'it-it']);
+    assert.equal(italian.options.filter(code => code === 'eo').length, 1, 'An app-only locale should appear once');
+    assert.ok(italian.options.includes('de'), 'Existing Ripple locales should remain available');
+
+    await page.evaluate(() => {
+        const select = document.getElementById('device-settings-globalization.locale');
+        select.value = 'eo';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        select.click();
+    });
+    const esperanto = await locale();
+    assert.equal(esperanto.selected, 'eo');
+    assert.equal(esperanto.applied, 'eo', 'Cordova should report the language selected in Ripple');
+
+    const url = origin + '/?enableripple=cordova-3.0.0-' + pixel + '&scenario=language-reload';
+    await page.command('Page.navigate', { url });
+    await waitForDevice(page, pixel, url);
+    const reloaded = await locale();
+    assert.equal(reloaded.selected, 'eo', 'Restore the app-only locale before the app language API becomes available');
+    assert.equal(reloaded.applied, 'eo');
+}
+
 async function checkGeoLocation(page) {
     await page.evaluate(() => document.querySelector('#gps-container .collapse-handle').click());
     await waitFor(() => page.evaluate(() => {
@@ -391,6 +447,10 @@ test('Ripple hosted bundle in Chrome', { timeout: 90000 }, async t => {
             await t.test('dialog placement, focus, callbacks, dismissal and Settings tabs', async () => {
                 await launchDevice(page, origin, pixel, 'dialogs');
                 await checkDialogs(page);
+            });
+            await t.test('Language preserves its selection and includes app-specific locales', async () => {
+                await launchDevice(page, origin, pixel, 'language');
+                await checkLanguageSelection(page, origin);
             });
             await t.test('Geo Location zoom controls and map selection', async () => {
                 await launchDevice(page, origin, pixel, 'geo');
